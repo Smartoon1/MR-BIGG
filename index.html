@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr Bigg's Nigeria | Bigg on Food, Bigg on You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --red: #E31837;
+            --red-dark: #B31229;
+            --yellow: #FFD700;
+            --yellow-light: #FFF3B0;
+            --orange: #FF6B35;
+            --dark: #1A1A2E;
+            --light: #FFF8F0;
+            --gray: #6B7280;
+            --white: #FFFFFF;
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+            --shadow-lg: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            padding: 0.8rem 5%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--red);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--yellow);
+            font-size: 1.8rem;
+            font-weight: 900;
+            box-shadow: 0 4px 15px rgba(227, 24, 55, 0.3);
+        }
+
+        .logo-text {
+            color: var(--white);
+            font-weight: 800;
+            font-size: 1.5rem;
+            line-height: 1;
+            transition: color 0.3s;
+        }
+
+        .navbar.scrolled .logo-text {
+            color: var(--red);
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: var(--yellow);
+            transition: color 0.3s;
+        }
+
+        .navbar.scrolled .logo-text span {
+            color: var(--gray);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .navbar.scrolled .nav-links a {
+            color: var(--dark);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--yellow);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--yellow);
+            color: var(--red) !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700 !important;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--white);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        .navbar.scrolled .hamburger span {
+            background: var(--red);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 50%, var(--dark) 100%);
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            color: var(--yellow);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 .highlight {
+            color: var(--yellow);
+            position: relative;
+        }
+
+        .hero p {
+            color: rgba(255,255,255,0.85);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--yellow);
+            color: var(--red);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--yellow);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            color: var(--yellow);
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+            margin: 0;
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45%;
+            max-width: 600px;
+            z-index: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: var(--shadow-lg);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            animation: floatAround 15s linear infinite;
+        }
+
+        @keyframes floatAround {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--yellow-light);
+            color: var(--red);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-images {
+            position: relative;
+        }
+
+        .about-img-main {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-img-float {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 200px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border: 5px solid var(--white);
+        }
+
+        .about-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .feature-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--yellow-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--red);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .feature-item h4 {
+            font-size: 1rem;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-item p {
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        /* ===== MENU SECTION ===== */
+        .menu-section {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, var(--light) 0%, var(--white) 100%);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--red);
+            background: transparent;
+            color: var(--red);
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .menu-tab.active, .menu-tab:hover {
+            background: var(--red);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(227, 24, 55, 0.3);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .menu-card-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--red);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .menu-card-badge.popular {
+            background: var(--yellow);
+            color: var(--dark);
+        }
+
+        .menu-card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .menu-card:hover .menu-card-img {
+            transform: scale(1.05);
+        }
+
+        .menu-card-body {
+            padding: 1.5rem;
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .menu-card-price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--red);
+        }
+
+        .menu-card-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: var(--yellow);
+            font-size: 0.9rem;
+        }
+
+        .add-to-cart {
+            background: var(--red);
+            color: var(--white);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart:hover {
+            background: var(--yellow);
+            color: var(--red);
+            transform: scale(1.1);
+        }
+
+        /* ===== LOCATIONS SECTION ===== */
+        .locations {
+            padding: 6rem 5%;
+            background: var(--dark);
+            color: var(--white);
+        }
+
+        .locations .section-header h2,
+        .locations .section-header p {
+            color: var(--white);
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .location-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .location-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--red), var(--yellow));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .location-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .location-card:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-5px);
+        }
+
+        .location-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--red);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--yellow);
+            margin-bottom: 1.5rem;
+        }
+
+        .location-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .location-card p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .location-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--yellow);
+        }
+
+        .location-meta i {
+            margin-right: 0.3rem;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-quote {
+            font-size: 3rem;
+            color: var(--red);
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        .author-info p {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .testimonial-rating {
+            color: var(--yellow);
+            margin-top: 0.3rem;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,215,0,0.1);
+            border-radius: 50%;
+        }
+
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,215,0,0.1);
+            border-radius: 50%;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--white);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-brand .logo-text {
+            color: var(--white);
+            font-size: 1.8rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            margin: 1rem 0;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--red);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--yellow);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--yellow);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-image {
+                display: none;
+            }
+            .hero-content {
+                max-width: 100%;
+                text-align: center;
+            }
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-images {
+                order: -1;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                padding: 6rem 2rem 2rem;
+                gap: 1.5rem;
+                transition: right 0.4s ease;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                color: var(--dark) !important;
+                font-size: 1.1rem;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== CART NOTIFICATION ===== */
+        .cart-notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--dark);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+            z-index: 9999;
+        }
+
+        .cart-notification.show {
+            transform: translateX(0);
+        }
+
+        .cart-notification i {
+            color: var(--yellow);
+            font-size: 1.2rem;
+        }
+
+        /* ===== LOADING SPINNER ===== */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.5s ease, visibility 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-logo {
+            width: 80px;
+            height: 80px;
+            background: var(--yellow);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--red);
+            margin: 0 auto 1rem;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .loader p {
+            color: var(--white);
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">B</div>
+            <p>MR BIGG'S</p>
+        </div>
+    </div>
+
+    <!-- Cart Notification -->
+    <div class="cart-notification" id="cartNotification">
+        <i class="fas fa-check-circle"></i>
+        <span>Added to cart!</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon">B</div>
+            <div class="logo-text">
+                MR BIGG'S
+                <span>EST. 1973</span>
+            </div>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#locations">Locations</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#menu" class="nav-cta">Order Now</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-elements" id="floatingElements"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-fire"></i>
+                Nigeria's Pioneer Fast Food Since 1973
+            </div>
+            <h1>
+                Bigg on <span class="highlight">Food</span>,<br>
+                Bigg on <span class="highlight">You</span>
+            </h1>
+            <p>
+                Experience Nigeria's most iconic fast-food restaurant. From our legendary meat pies to sizzling fried chicken, every bite is a taste of nostalgia and quality.
+            </p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary">
+                    <i class="fas fa-utensils"></i>
+                    View Menu
+                </a>
+                <a href="#locations" class="btn-secondary">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Find a Store
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Years of Service</p>
+                </div>
+                <div class="stat-item">
+                    <h3>13+</h3>
+                    <p>Locations</p>
+                </div>
+                <div class="stat-item">
+                    <h3>1M+</h3>
+                    <p>Happy Customers</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=600&fit=crop" alt="Mr Bigg's Delicious Food">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-header reveal">
+            <span class="section-tag">Our Story</span>
+            <h2>A Legacy of Great Taste</h2>
+            <p>From humble coffee shops in Kingsway Department Stores to Nigeria's most beloved fast-food chain.</p>
+        </div>
+        <div class="about-grid reveal">
+            <div class="about-images">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&h=500&fit=crop" alt="Mr Bigg's Restaurant Interior" class="about-img-main">
+                <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=300&h=300&fit=crop" alt="Mr Bigg's Pastries" class="about-img-float">
+            </div>
+            <div class="about-content">
+                <h3>From Kingsway to Mr Bigg's</h3>
+                <p>
+                    Our journey began in the 1960s as coffee shops inside Kingsway Departmental Stores. By 1973, we evolved into Kingsway Rendezvous, and in 1986, Mr Bigg's was born — Nigeria's first true fast-food franchise.
+                </p>
+                <p>
+                    For over five decades, we've been the go-to destination for families, friends, and food lovers. Our iconic red and yellow colors, friendly mascot, and consistently delicious meals have made us a household name across Nigeria.
+                </p>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div>
+                            <h4>Premium Quality</h4>
+                            <p>Only the freshest ingredients</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>Fast Service</h4>
+                            <p>Quick & efficient ordering</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <h4>Family Friendly</h4>
+                            <p>Perfect for all ages</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-motorcycle"></i>
+                        </div>
+                        <div>
+                            <h4>Delivery Available</h4>
+                            <p>Hot food to your door</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="section-header reveal">
+            <span class="section-tag">Our Menu</span>
+            <h2>Bigg on Flavor</h2>
+            <p>Explore our signature dishes crafted with love and the finest ingredients.</p>
+        </div>
+        
+        <div class="menu-tabs reveal">
+            <button class="menu-tab active" data-category="all">All Items</button>
+            <button class="menu-tab" data-category="pastries">Pastries</button>
+            <button class="menu-tab" data-category="meals">Meals</button>
+            <button class="menu-tab" data-category="chicken">Chicken</button>
+            <button class="menu-tab" data-category="drinks">Drinks</button>
+        </div>
+
+        <div class="menu-grid reveal" id="menuGrid">
+            <!-- Menu items will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section class="locations" id="locations">
+        <div class="section-header reveal">
+            <span class="section-tag" style="background: rgba(255,215,0,0.2);">Find Us</span>
+            <h2>Our Locations</h2>
+            <p style="color: rgba(255,255,255,0.7);">Visit any of our outlets across Lagos and beyond. We're always close by!</p>
+        </div>
+        <div class="locations-grid reveal">
+            <div class="location-card">
+                <div class="location-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3>Iyana Ipaja</h3>
+                <p>Ipaja Road, near Mobil Fuel Station, Iyana Ipaja, Lagos 100246</p>
+                <div class="location-meta">
+                    <span><i class="fas fa-clock"></i> 7AM - 9PM</span>
+                    <span><i class="fas fa-phone"></i> +234 901 911 4927</span>
+                </div>
+            </div>
+            <div class="location-card">
+                <div class="location-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3>Ikeja</h3>
+                <p>48 Oba Akran Avenue, Ikeja 101233, Lagos, Nigeria</p>
+                <div class="location-meta">
+                    <span><i class="fas fa-clock"></i> 8AM - 10PM</span>
+                    <span><i class="fas fa-phone"></i> +234 901 911 4927</span>
+                </div>
+            </div>
+            <div class="location-card">
+                <div class="location-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3>Satellite Town</h3>
+                <p>350 Old Ojo Road, Satellite Town, Lagos 100246</p>
+                <div class="location-meta">
+                    <span><i class="fas fa-clock"></i> 7AM - 9PM</span>
+                    <span><i class="fas fa-phone"></i> +234 703 147 XXXX</span>
+                </div>
+            </div>
+            <div class="location-card">
+                <div class="location-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3>Marina</h3>
+                <p>51 Marina Street, Lagos Island, Lagos, Nigeria</p>
+                <div class="location-meta">
+                    <span><i class="fas fa-clock"></i> 7AM - 9PM</span>
+                    <span><i class="fas fa-phone"></i> +234 704 305 0439</span>
+                </div>
+            </div>
+            <div class="location-card">
+                <div class="location-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3>Surulere</h3>
+                <p>166 Ogunlana Lane, Surulere, Lagos 101283</p>
+                <div class="location-meta">
+                    <span><i class="fas fa-clock"></i> 7AM - 9PM</span>
+                    <span><i class="fas fa-phone"></i> +234 803 392 2214</span>
+                </div>
+            </div>
+            <div class="location-card">
+                <div class="location-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3>Ogba</h3>
+                <p>Ogba, Lagos Mainland, Lagos, Nigeria</p>
+                <div class="location-meta">
+                    <span><i class="fas fa-clock"></i> 7AM - 9PM</span>
+                    <span><i class="fas fa-phone"></i> Contact for details</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header reveal">
+            <span class="section-tag">Testimonials</span>
+            <h2>What Our Customers Say</h2>
+            <p>Real reviews from real Nigerians who love Mr Bigg's.</p>
+        </div>
+        <div class="testimonials-grid reveal">
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"</div>
+                <p class="testimonial-text">
+                    Mr Bigg's meat pie is simply the best in Nigeria! I've been eating here since I was a child and the quality has remained consistent. It's more than food — it's nostalgia.
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">EO</div>
+                    <div class="author-info">
+                        <h4>Ejiro Ejedafeta</h4>
+                        <p>Lagos, Nigeria</p>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"</div>
+                <p class="testimonial-text">
+                    The ofada rice here is amazing! Great customer service, good sitting space, and clean restrooms. Plus it's right at the heartbeat of Iyana Ipaja with easy parking.
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">OA</div>
+                    <div class="author-info">
+                        <h4>Ofuma Agali</h4>
+                        <p>Iyana Ipaja, Lagos</p>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"</div>
+                <p class="testimonial-text">
+                    Perfect spot for family outings! The kids love the play area and I love the jollof rice with chicken. Mr Bigg's will always be BIGG on food, BIGG on you!
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">YO</div>
+                    <div class="author-info">
+                        <h4>Yusuf Omotoyosi</h4>
+                        <p>Lagos, Nigeria</p>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Hungry Yet?</h2>
+        <p>Order your favorite Mr Bigg's meal today and experience the taste that has defined Nigerian fast food for over 50 years.</p>
+        <a href="#menu" class="btn-primary" style="position: relative; z-index: 1;">
+            <i class="fas fa-shopping-bag"></i>
+            Order Now
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo-text" style="color: var(--white);">MR BIGG'S</div>
+                <p>Nigeria's pioneer quick service restaurant since 1973. Bigg on Food, Bigg on You. Serving delicious meals, pastries, and unforgettable memories across Nigeria.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/mrbiggsnigeria/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#menu">Our Menu</a></li>
+                    <li><a href="#locations">Locations</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Dine-In</a></li>
+                    <li><a href="#">Takeout</a></li>
+                    <li><a href="#">Drive-Through</a></li>
+                    <li><a href="#">Delivery</a></li>
+                    <li><a href="#">Catering</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">Headquarters: Ojota, Lagos</a></li>
+                    <li><a href="#">Phone: +234 901 911 4927</a></li>
+                    <li><a href="#">Email: info@mrbiggs.com.ng</a></li>
+                    <li><a href="#">app.mrbiggs.com.ng</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2026 Smartoon. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== MENU DATA =====
+        const menuItems = [
+            {
+                id: 1,
+                name: "Classic Meat Pie",
+                price: "₦800",
+                desc: "Our legendary flaky pastry filled with seasoned minced beef, potatoes, and carrots. Nigeria's favorite!",
+                category: "pastries",
+                image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop",
+                rating: 4.9,
+                badge: "popular"
+            },
+            {
+                id: 2,
+                name: "Jollof Rice & Chicken",
+                price: "₦2,500",
+                desc: "Smoky party jollof rice served with our signature crispy fried chicken and plantain.",
+                category: "meals",
+                image: "https://images.unsplash.com/photo-1662116765994-54592f0c36b9?w=400&h=300&fit=crop",
+                rating: 4.8,
+                badge: "popular"
+            },
+            {
+                id: 3,
+                name: "Crispy Fried Chicken",
+                price: "₦1,800",
+                desc: "Golden, crispy on the outside, juicy on the inside. Available in spicy and original flavors.",
+                category: "chicken",
+                image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&h=300&fit=crop",
+                rating: 4.7,
+                badge: ""
+            },
+            {
+                id: 4,
+                name: "Chicken Pie",
+                price: "₦750",
+                desc: "Buttery pastry crust filled with tender chicken chunks in a creamy sauce.",
+                category: "pastries",
+                image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop",
+                rating: 4.6,
+                badge: ""
+            },
+            {
+                id: 5,
+                name: "Ofada Rice & Stew",
+                price: "₦2,200",
+                desc: "Authentic local Ofada rice with our special ayamase stew, assorted meat, and plantain.",
+                category: "meals",
+                image: "https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=400&h=300&fit=crop",
+                rating: 4.8,
+                badge: "popular"
+            },
+            {
+                id: 6,
+                name: "Chicken Nuggets (8pcs)",
+                price: "₦1,500",
+                desc: "Bite-sized pieces of tender chicken, breaded and fried to golden perfection.",
+                category: "chicken",
+                image: "https://images.unsplash.com/photo-1562967916-eb82221dfb2c?w=400&h=300&fit=crop",
+                rating: 4.5,
+                badge: ""
+            },
+            {
+                id: 7,
+                name: "Scotch Egg",
+                price: "₦500",
+                desc: "Hard-boiled egg wrapped in seasoned sausage meat and coated in breadcrumbs.",
+                category: "pastries",
+                image: "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=400&h=300&fit=crop",
+                rating: 4.6,
+                badge: ""
+            },
+            {
+                id: 8,
+                name: "Burger & Fries",
+                price: "₦2,000",
+                desc: "Juicy beef burger with fresh veggies and cheese, served with crispy fries.",
+                category: "meals",
+                image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop",
+                rating: 4.4,
+                badge: ""
+            },
+            {
+                id: 9,
+                name: "Chapman Cocktail",
+                price: "₦1,200",
+                desc: "Refreshing Nigerian Chapman with grenadine, Fanta, Sprite, and fresh fruit garnish.",
+                category: "drinks",
+                image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400&h=300&fit=crop",
+                rating: 4.7,
+                badge: ""
+            },
+            {
+                id: 10,
+                name: "Milkshake",
+                price: "₦1,500",
+                desc: "Creamy vanilla, chocolate, or strawberry milkshake topped with whipped cream.",
+                category: "drinks",
+                image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&h=300&fit=crop",
+                rating: 4.6,
+                badge: ""
+            },
+            {
+                id: 11,
+                name: "Sausage Roll",
+                price: "₦400",
+                desc: "Classic puff pastry wrapped around a savory sausage filling.",
+                category: "pastries",
+                image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop",
+                rating: 4.5,
+                badge: ""
+            },
+            {
+                id: 12,
+                name: "Grilled Chicken",
+                price: "₦2,800",
+                desc: "Marinated chicken grilled to perfection, served with rice or chips.",
+                category: "chicken",
+                image: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=400&h=300&fit=crop",
+                rating: 4.7,
+                badge: ""
+            }
+        ];
+
+        // ===== LOADER =====
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // ===== MENU RENDERING =====
+        function renderMenu(category = 'all') {
+            const menuGrid = document.getElementById('menuGrid');
+            const filtered = category === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === category);
+            
+            menuGrid.innerHTML = filtered.map(item => `
+                <div class="menu-card" data-category="${item.category}">
+                    ${item.badge ? `<span class="menu-card-badge ${item.badge}">${item.badge === 'popular' ? 'POPULAR' : item.badge.toUpperCase()}</span>` : ''}
+                    <div style="overflow: hidden;">
+                        <img src="${item.image}" alt="${item.name}" class="menu-card-img">
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-header">
+                            <h3 class="menu-card-title">${item.name}</h3>
+                            <span class="menu-card-price">${item.price}</span>
+                        </div>
+                        <p class="menu-card-desc">${item.desc}</p>
+                        <div class="menu-card-footer">
+                            <div class="menu-rating">
+                                <i class="fas fa-star"></i>
+                                <span>${item.rating}</span>
+                            </div>
+                            <button class="add-to-cart" onclick="addToCart('${item.name}')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===== MENU TABS =====
+        document.querySelectorAll('.menu-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderMenu(tab.dataset.category);
+            });
+        });
+
+        // Initial render
+        renderMenu();
+
+        // ===== ADD TO CART =====
+        function addToCart(itemName) {
+            const notification = document.getElementById('cartNotification');
+            notification.querySelector('span').textContent = `${itemName} added to cart!`;
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // ===== SCROLL REVEAL =====
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== FLOATING ELEMENTS =====
+        const floatingContainer = document.getElementById('floatingElements');
+        for (let i = 0; i < 15; i++) {
+            const el = document.createElement('div');
+            el.className = 'float-item';
+            const size = Math.random() * 60 + 20;
+            el.style.width = `${size}px`;
+            el.style.height = `${size}px`;
+            el.style.left = `${Math.random() * 100}%`;
+            el.style.animationDelay = `${Math.random() * 15}s`;
+            el.style.animationDuration = `${Math.random() * 10 + 10}s`;
+            floatingContainer.appendChild(el);
+        }
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== ACTIVE NAV LINK =====
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
